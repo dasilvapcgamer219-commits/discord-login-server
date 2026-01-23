@@ -37,7 +37,7 @@ const client = new Client({
 
 let botReady = false;
 
-client.once('clientReady', () => {
+client.once('ready', () => {
   console.log(`✅ Bot conectado como ${client.user.tag}`);
   botReady = true;
 });
@@ -131,6 +131,7 @@ app.post('/verify', authenticateAPIKey, async (req, res) => {
         success: true, 
         authorized: true,
         username: member.user.username,
+        display_name: member.user.displayName || member.user.globalName || member.user.username, // ADICIONADO AQUI
         user_id: member.user.id
       });
     } else {
